@@ -1,0 +1,36 @@
+{
+  "name": "eslint-plugin-scoped-ownership",
+  "version": "0.1.0",
+  "description": "ESLint plugin for scoped ownership boundaries and dependency direction",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "eslint/**/*.js",
+    "README.md",
+    "docs/**/*.md"
+  ],
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
+  },
+  "workspaces": [
+    "examples/todo"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:rule": "node --test tests/scoped-ownership.test.js tests/configuration.test.js",
+    "test:example": "node --test tests/todo-architecture.test.js",
+    "lint:example": "npm run lint --workspace=scoped-ownership-todo-example",
+    "build:example": "npm run build --workspace=scoped-ownership-todo-example",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "eslint": "^9.28.0",
+    "prettier": "^3.5.3",
+    "typescript-eslint": "^8.34.1"
+  }
+}
